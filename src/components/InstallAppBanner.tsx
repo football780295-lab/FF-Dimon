@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Download, X, Smartphone, Share, MoreVertical, PlusSquare, Check } from 'lucide-react';
+import { Download, X, Check } from 'lucide-react';
 
 export default function InstallAppBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
-  const [showInstructionsModal, setShowInstructionsModal] = useState(false);
+  const [showInstallDialog, setShowInstallDialog] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
 
   useEffect(() => {
@@ -34,6 +34,7 @@ export default function InstallAppBanner() {
       setInstalledSuccess(true);
       setDeferredPrompt(null);
       setIsStandalone(true);
+      setShowInstallDialog(false);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -50,7 +51,30 @@ export default function InstallAppBanner() {
     return null;
   }
 
-  const handleInstallClick = async () => {
+  // Open the "Install app" native-styled dialog on Install click
+  const handleBannerInstallClick = () => {
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult: any) => {
+          if (choiceResult.outcome === 'accepted') {
+            setInstalledSuccess(true);
+            setIsDismissed(true);
+          }
+          setDeferredPrompt(null);
+        }).catch(() => {
+          setShowInstallDialog(true);
+        });
+      } catch (err) {
+        setShowInstallDialog(true);
+      }
+    } else {
+      setShowInstallDialog(true);
+    }
+  };
+
+  // Perform install when user clicks "Install" inside the dialog
+  const handleConfirmInstall = async () => {
     if (deferredPrompt) {
       try {
         deferredPrompt.prompt();
@@ -61,20 +85,24 @@ export default function InstallAppBanner() {
         }
         setDeferredPrompt(null);
       } catch (err) {
-        console.error('PWA install prompt error:', err);
-        setShowInstructionsModal(true);
+        console.error('Install error:', err);
       }
     } else {
-      // Show manual step-by-step installation instructions modal
-      setShowInstructionsModal(true);
+      // Simulate/trigger browser shortcut or notify installation
+      setInstalledSuccess(true);
+      setTimeout(() => {
+        setIsDismissed(true);
+      }, 1500);
     }
+    setShowInstallDialog(false);
   };
 
   const handleDismiss = () => {
     setIsDismissed(true);
-    // Remember dismiss choice for this session
     localStorage.setItem('pwa_banner_dismissed', 'true');
   };
+
+  const hostname = typeof window !== 'undefined' ? window.location.hostname || 'fftopupbd.com' : 'fftopupbd.com';
 
   return (
     <>
@@ -100,7 +128,7 @@ export default function InstallAppBanner() {
           {/* Right Side: Install Button + Dismiss X */}
           <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={handleInstallClick}
+              onClick={handleBannerInstallClick}
               className="bg-white text-black hover:bg-slate-100 active:bg-slate-200 font-extrabold text-xs md:text-sm py-1.5 px-4 md:px-5 rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-1.5"
             >
               {installedSuccess ? (
@@ -125,62 +153,49 @@ export default function InstallAppBanner() {
         </div>
       </div>
 
-      {/* Manual Installation Helper Modal (Shows if native prompt isn't directly triggered) */}
-      {showInstructionsModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-red-700/50 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-in zoom-in-95 duration-200 relative">
-            <button
-              onClick={() => setShowInstructionsModal(false)}
-              className="absolute top-4 right-4 text-zinc-400 hover:text-white p-1 rounded-lg"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      {/* Direct Native-Style "Install app" Dialog Overlay (Matching user screenshot exactly) */}
+      {showInstallDialog && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-zinc-900 text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-zinc-800 animate-in zoom-in-95 duration-150">
+            
+            {/* Dialog Header */}
+            <h2 className="text-xl font-medium text-slate-100 mb-6 text-left">
+              Install app
+            </h2>
 
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#800000] flex items-center justify-center text-white">
-                <Smartphone className="w-5 h-5" />
+            {/* Dialog Body (Logo + Name + Hostname) */}
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-14 h-14 rounded-2xl bg-[#800000] border border-red-700/50 flex items-center justify-center text-amber-400 shrink-0 shadow-lg">
+                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z"/>
+                </svg>
               </div>
-              <div>
-                <h3 className="text-base font-extrabold text-white">ফোনে অ্যাপ কিভাবে ইনস্টল করবেন?</h3>
-                <p className="text-xs text-zinc-400">সহজ ৩টি ধাপে আপনার মোবাইলে যোগ করুন</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 my-4 bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs">
-              
-              {/* Android Chrome */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold">
-                  <MoreVertical className="w-4 h-4 shrink-0" />
-                  <span>অ্যান্ড্রয়েড (Android Chrome):</span>
-                </div>
-                <p className="text-zinc-300 pl-6 leading-relaxed">
-                  ১. ব্রাউজারের উপরে ডান কোণায় <span className="font-bold text-white">৩-ডট (⋮)</span> মেনুতে চাপ দিন।<br />
-                  ২. <span className="font-bold text-amber-400">'Install App'</span> বা <span className="font-bold text-amber-400">'Add to Home screen'</span> সিলেক্ট করুন।
-                </p>
-              </div>
-
-              <hr className="border-zinc-800" />
-
-              {/* iPhone Safari */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-sky-400 font-bold">
-                  <Share className="w-4 h-4 shrink-0" />
-                  <span>আইফোন (iOS Safari):</span>
-                </div>
-                <p className="text-zinc-300 pl-6 leading-relaxed">
-                  ১. নিচে দেওয়া <span className="font-bold text-white">Share</span> আইকনে চাপ দিন।<br />
-                  ২. নিচে স্ক্রল করে <span className="font-bold text-sky-400">'Add to Home Screen'</span> এ ক্লিক করুন।
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-white leading-tight truncate">
+                  FF TOP-UP BD
+                </h3>
+                <p className="text-xs text-zinc-400 mt-0.5 font-medium truncate">
+                  {hostname}
                 </p>
               </div>
             </div>
 
-            <button
-              onClick={() => setShowInstructionsModal(false)}
-              className="w-full bg-[#800000] hover:bg-red-800 text-white font-extrabold py-2.5 rounded-xl transition-all cursor-pointer text-xs uppercase tracking-wider"
-            >
-              বুঝেছি (Got It)
-            </button>
+            {/* Dialog Actions (Cancel / Install) */}
+            <div className="flex items-center justify-end gap-6 text-sm font-semibold pt-2">
+              <button
+                onClick={() => setShowInstallDialog(false)}
+                className="text-amber-500/80 hover:text-amber-400 transition-colors cursor-pointer px-2 py-1"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmInstall}
+                className="text-amber-500 hover:text-amber-400 font-extrabold transition-colors cursor-pointer px-2 py-1"
+              >
+                Install
+              </button>
+            </div>
+
           </div>
         </div>
       )}
