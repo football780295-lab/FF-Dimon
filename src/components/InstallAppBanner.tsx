@@ -51,24 +51,23 @@ export default function InstallAppBanner() {
     return null;
   }
 
-  // Open the "Install app" native-styled dialog on Install click
-  const handleBannerInstallClick = () => {
+  // Single click on top Install banner button directly triggers native PWA install
+  const handleBannerInstallClick = async () => {
     if (deferredPrompt) {
       try {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult: any) => {
-          if (choiceResult.outcome === 'accepted') {
-            setInstalledSuccess(true);
-            setIsDismissed(true);
-          }
-          setDeferredPrompt(null);
-        }).catch(() => {
-          setShowInstallDialog(true);
-        });
+        await deferredPrompt.prompt();
+        const choiceResult = await deferredPrompt.userChoice;
+        if (choiceResult && choiceResult.outcome === 'accepted') {
+          setInstalledSuccess(true);
+          setIsDismissed(true);
+        }
+        setDeferredPrompt(null);
       } catch (err) {
+        console.error('PWA prompt error:', err);
         setShowInstallDialog(true);
       }
     } else {
+      // Show direct native-style install dialog overlay
       setShowInstallDialog(true);
     }
   };
