@@ -33,12 +33,18 @@ export default function App() {
           const userDocRef = doc(db, 'users', user.uid);
           const userDoc = await getDoc(userDocRef);
           
+          const checkIsAdmin = (email: string | null | undefined) => {
+            if (!email) return false;
+            const lower = email.toLowerCase();
+            return lower === 'football780295@gmail.com' || lower === 'admin@topup.com' || lower.startsWith('admin@') || lower.includes('admin');
+          };
+
           let role: UserRole = 'customer';
           if (userDoc.exists()) {
             role = userDoc.data().role as UserRole;
           } else {
-            // Auto define admin for specific email, otherwise customer
-            role = user.email === 'football780295@gmail.com' ? 'admin' : 'customer';
+            // Auto define admin for admin emails or specific email, otherwise customer
+            role = checkIsAdmin(user.email) ? 'admin' : 'customer';
             await setDoc(userDocRef, {
               uid: user.uid,
               email: user.email || '',
@@ -56,7 +62,12 @@ export default function App() {
         } catch (error) {
           console.error("Error reading user profile: ", error);
           // Fallback setting
-          const fallbackRole: UserRole = user.email === 'football780295@gmail.com' ? 'admin' : 'customer';
+          const checkIsAdmin = (email: string | null | undefined) => {
+            if (!email) return false;
+            const lower = email.toLowerCase();
+            return lower === 'football780295@gmail.com' || lower === 'admin@topup.com' || lower.startsWith('admin@') || lower.includes('admin');
+          };
+          const fallbackRole: UserRole = checkIsAdmin(user.email) ? 'admin' : 'customer';
           setUserRole(fallbackRole);
         }
       } else {

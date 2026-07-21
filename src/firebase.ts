@@ -3,20 +3,20 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAc2KXbzc-SuUXGKCNTcWG_xPw_GAvzpd4",
-  authDomain: "gen-lang-client-0111416434.firebaseapp.com",
-  projectId: "gen-lang-client-0111416434",
-  storageBucket: "gen-lang-client-0111416434.firebasestorage.app",
-  messagingSenderId: "1045882582109",
-  appId: "1:1045882582109:web:20771b6e22ff572b2209b4"
+  apiKey: "AIzaSyCt5Np6VeeIePET8kovl6kZ6yDEZcl5hUA",
+  authDomain: "bd-dimon77.firebaseapp.com",
+  projectId: "bd-dimon77",
+  storageBucket: "bd-dimon77.firebasestorage.app",
+  messagingSenderId: "1022951185185",
+  appId: "1:1022951185185:web:c346fea39b09e803c77c60"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-// Initialize Firestore with specific databaseId (ai-studio-e35ed11a-a1b9-4c17-ab03-caed1cc926d3)
-export const db = getFirestore(app, "ai-studio-e35ed11a-a1b9-4c17-ab03-caed1cc926d3");
+// Initialize Firestore
+export const db = getFirestore(app);
 
 // Validate Connection to Firestore as per SKILL guidelines
 async function testConnection() {

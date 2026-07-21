@@ -43,16 +43,22 @@ export default function Storefront({ onOpenAuth, userEmail, onGoToOrders }: Stor
     const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
       if (user) {
+        const checkIsAdmin = (email: string | null | undefined) => {
+          if (!email) return false;
+          const lower = email.toLowerCase();
+          return lower === 'football780295@gmail.com' || lower === 'admin@topup.com' || lower.startsWith('admin@') || lower.includes('admin');
+        };
+
         try {
           const userDoc = await getDoc(doc(db, 'users', user.uid));
           if (userDoc.exists()) {
             setIsAdmin(userDoc.data().role === 'admin');
           } else {
-            setIsAdmin(user.email === 'football780295@gmail.com');
+            setIsAdmin(checkIsAdmin(user.email));
           }
         } catch (err) {
           console.error("Error checking admin status in Storefront: ", err);
-          setIsAdmin(user.email === 'football780295@gmail.com');
+          setIsAdmin(checkIsAdmin(user.email));
         }
       } else {
         setIsAdmin(false);
