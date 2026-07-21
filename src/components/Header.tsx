@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { User, LogIn, LogOut, ShieldAlert, LayoutDashboard, Menu, X, ShoppingBag, MoreVertical, Home, Search } from 'lucide-react';
+import { useState } from 'react';
+import { User, LogIn, LogOut, LayoutDashboard, Menu, X, ShoppingBag, Home } from 'lucide-react';
 import { auth } from '../firebase';
 import { signOut } from 'firebase/auth';
 import { UserRole } from '../types';
@@ -20,26 +20,12 @@ export default function Header({
   openAuthModal 
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [threeDotOpen, setThreeDotOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Close 3-dot dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setThreeDotOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   const handleLogout = async () => {
     try {
       await signOut(auth);
       setTab('home');
       setMobileMenuOpen(false);
-      setThreeDotOpen(false);
     } catch (error) {
       console.error("Logout error: ", error);
     }
@@ -52,7 +38,7 @@ export default function Header({
           
           {/* Logo & Brand */}
           <div 
-            onClick={() => { setTab('home'); setMobileMenuOpen(false); setThreeDotOpen(false); }}
+            onClick={() => { setTab('home'); setMobileMenuOpen(false); }}
             className="flex items-center gap-3 cursor-pointer select-none group"
           >
             <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-transform duration-300 group-hover:scale-105">
@@ -142,111 +128,6 @@ export default function Header({
                 >
                   লগইন / সাইনআপ
                 </button>
-              )}
-            </div>
-
-            {/* THREE-DOT MENU BUTTON (থ্রি-ডট মেনু) */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setThreeDotOpen(!threeDotOpen)}
-                className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
-                  threeDotOpen
-                    ? 'bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20'
-                    : 'bg-zinc-950 text-zinc-300 border-zinc-800 hover:text-white hover:border-amber-500/50'
-                }`}
-                title="থ্রি-ডট মেনু (More Options)"
-                aria-label="Three dot menu"
-              >
-                <MoreVertical className="w-5 h-5" />
-              </button>
-
-              {/* THREE-DOT DROPDOWN MENU */}
-              {threeDotOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-zinc-950 border border-amber-500/30 rounded-2xl shadow-2xl shadow-amber-500/10 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-2 border-b border-zinc-800/80 mb-1">
-                    <p className="text-[10px] uppercase font-bold text-amber-500 tracking-wider">মেনু অপশন</p>
-                    <p className="text-xs text-zinc-400 font-medium">সহজে যেকোনো সেবায় যান</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    {/* Order History Option */}
-                    <button
-                      onClick={() => {
-                        setTab('my-orders');
-                        setThreeDotOpen(false);
-                      }}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer ${
-                        currentTab === 'my-orders'
-                          ? 'bg-amber-500 text-black'
-                          : 'text-zinc-200 hover:bg-zinc-900 hover:text-amber-400'
-                      }`}
-                    >
-                      <ShoppingBag className="w-4 h-4 shrink-0" />
-                      <div className="flex-1">
-                        <span className="block">Order History</span>
-                        <span className="block text-[10px] font-normal opacity-80">অর্ডার হিস্টোরি ও স্ট্যাটাস</span>
-                      </div>
-                    </button>
-
-                    {/* Home Option */}
-                    <button
-                      onClick={() => {
-                        setTab('home');
-                        setThreeDotOpen(false);
-                      }}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer ${
-                        currentTab === 'home'
-                          ? 'bg-amber-500 text-black'
-                          : 'text-zinc-200 hover:bg-zinc-900 hover:text-amber-400'
-                      }`}
-                    >
-                      <Home className="w-4 h-4 shrink-0" />
-                      <span>হোমপেজ (Home)</span>
-                    </button>
-
-                    {/* Admin Option if applicable */}
-                    {userRole === 'admin' && (
-                      <button
-                        onClick={() => {
-                          setTab('admin');
-                          setThreeDotOpen(false);
-                        }}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer ${
-                          currentTab === 'admin'
-                            ? 'bg-amber-500 text-black'
-                            : 'text-orange-400 hover:bg-zinc-900'
-                        }`}
-                      >
-                        <LayoutDashboard className="w-4 h-4 shrink-0" />
-                        <span>অ্যাডমিন প্যানেল</span>
-                      </button>
-                    )}
-
-                    {/* Auth Option */}
-                    <div className="pt-2 border-t border-zinc-800/80 mt-1">
-                      {userEmail ? (
-                        <button
-                          onClick={handleLogout}
-                          className="w-full text-left px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:bg-red-950/40 transition-all flex items-center gap-3 cursor-pointer"
-                        >
-                          <LogOut className="w-4 h-4 shrink-0" />
-                          <span>লগআউট করুন</span>
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            openAuthModal();
-                            setThreeDotOpen(false);
-                          }}
-                          className="w-full text-left px-3.5 py-2 rounded-xl text-xs font-bold text-amber-400 hover:bg-amber-500/10 transition-all flex items-center gap-3 cursor-pointer"
-                        >
-                          <LogIn className="w-4 h-4 shrink-0" />
-                          <span>লগইন / সাইনআপ</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
               )}
             </div>
 
