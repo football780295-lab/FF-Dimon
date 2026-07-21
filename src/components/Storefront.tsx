@@ -695,6 +695,139 @@ export default function Storefront({ onOpenAuth, userEmail, onGoToOrders }: Stor
 
       </div>
 
+      {/* SEO Content & FAQ Section for Google Search Ranking */}
+      <section className="mt-16 pt-12 border-t border-zinc-800/80">
+        
+        {/* SEO Header */}
+        <div className="max-w-4xl mx-auto text-center mb-12">
+          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 py-1.5 px-4 rounded-full text-xs font-extrabold text-amber-500 uppercase tracking-widest mb-3">
+            🔍 FF TOP-UP BD - SEO & TRUST GUIDE
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-wide leading-tight">
+            বাংলাদেশের সবচেয়ে বিশ্বস্ত <span className="text-amber-500">ফ্রি ফায়ার ডায়মন্ড টপ আপ</span> ওয়েবসাইট
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed max-w-2xl mx-auto font-medium">
+            বিকাশ ও নগদ দিয়ে সবচেয়ে কম খরচে ৫-১৫ মিনিটের মধ্যে দ্রুততম সময়ে আপনার Free Fire Player UID তে ডায়মন্ড, উইকলি ও মান্থলি মেম্বারশিপ টপ আপ নিন।
+          </p>
+        </div>
+
+        {/* 3 Core Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="bg-zinc-900/60 border border-zinc-800 p-6 rounded-2xl hover:border-amber-500/30 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold mb-4">
+              ⚡
+            </div>
+            <h3 className="text-base font-bold text-white mb-2">ইনস্ট্যান্ট UID টপ আপ</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              কোনো প্রকার পাসওয়ার্ড বা আইডি লগইন ছাড়া শুধুমাত্র প্লেয়ার UID দিয়েই নিরাপদে ডায়মন্ড পেয়ে যান।
+            </p>
+          </div>
+
+          <div className="bg-zinc-900/60 border border-zinc-800 p-6 rounded-2xl hover:border-amber-500/30 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold mb-4">
+              📱
+            </div>
+            <h3 className="text-base font-bold text-white mb-2">bKash & Nagad পেমেন্ট</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              বাংলাদেশের লোকাল পেমেন্ট মেথড বিকাশ ও নগদ পার্সোনাল নম্বর থেকে অতি সহজে টাকা সেন্ড মানি করুন।
+            </p>
+          </div>
+
+          <div className="bg-zinc-900/60 border border-zinc-800 p-6 rounded-2xl hover:border-amber-500/30 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold mb-4">
+              🛡️
+            </div>
+            <h3 className="text-base font-bold text-white mb-2">১০০% নিরাপদ ও গ্যারান্টিড</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              গ্যারেণার অফিশিয়াল সার্ভার থেকে অথেনটিক উপায়ে আইডি নিরাপদে রেখে ১০০% ডায়মন্ড ডেলিভারি।
+            </p>
+          </div>
+        </div>
+
+        {/* Detailed SEO Text Block (Google Search Crawl Friendly) */}
+        <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 mb-12 space-y-6 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <div>
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <span className="text-amber-500">#</span> কীভাবে বিকাশ বা নগদ দিয়ে ফ্রি ফায়ার ডায়মন্ড কিনবেন?
+            </h3>
+            <p className="text-zinc-400">
+              ফ্রি ফায়ার ডায়মন্ড (Free Fire Diamond) কেনা এখন একদম সহজ! FF TOP-UP BD ওয়েবসাইটে আপনি কোনো অ্যাকাউন্ট ঝামেলা ছাড়াই আপনার প্লেয়ার UID দিয়ে মাত্র ২ মিনিটে অর্ডার করতে পারবেন। নিচে ধাপগুলো দেওয়া হলো:
+            </p>
+            <ol className="list-decimal list-inside mt-3 space-y-1.5 text-zinc-300 pl-2">
+              <li>আপনার পছন্দের ডায়মন্ড বা মেম্বারশিপ প্যাকেজ সিলেক্ট করুন (যেমন: ২৫ 💎, ২৫০ 💎, বা Weekly Membership)।</li>
+              <li>আপনার গেমের সঠিক Player UID বক্সটিতে বসান।</li>
+              <li>আমাদের পার্সোনাল বিকাশ বা নগদ নম্বরে নির্ধারিত টাকা সেন্ড মানি (Send Money) করুন।</li>
+              <li>টাকা পাঠানোর পর প্রাপ্ত Transaction ID এবং আপনার ফোন নম্বর দিয়ে 'অর্ডার সাবমিট করুন' বাটনে চাপ দিন।</li>
+            </ol>
+          </div>
+
+          <div className="border-t border-zinc-800/60 pt-5">
+            <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <span className="text-amber-500">#</span> ফ্রি ফায়ার ডায়মন্ড প্রাইস লিস্ট বাংলাদেশ (Free Fire Diamond Price in BD)
+            </h3>
+            <p className="text-zinc-400">
+              আমরা বাংলাদেশে সবচেয়ে কম রেটে ফ্রি ফায়ার ডায়মন্ড টপ আপ সার্ভিস দিয়ে থাকি। বিকাশ ও নগদ পেমেন্টে সেরা অফার রেট উপভোগ করতে আমাদের প্যাক তালিকাটি দেখুন।
+            </p>
+          </div>
+        </div>
+
+        {/* FAQ Accordion Block (Matches Schema.org FAQ) */}
+        <div className="max-w-3xl mx-auto mb-12">
+          <h3 className="text-xl font-bold text-white text-center mb-6">
+            সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ)
+          </h3>
+          <div className="space-y-3">
+            <details className="group bg-zinc-900 border border-zinc-800 rounded-xl p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-white group-open:text-amber-400">
+                <span>১. ডায়মন্ড ডেলিভারি হতে কত সময় লাগে?</span>
+                <span className="text-amber-500 transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <p className="mt-3 text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                সাধারণত অর্ডার করার ৫ থেকে ১৫ মিনিটের মধ্যে সরাসরি প্লেয়ার আইডিতে ডায়মন্ড যুক্ত হয়ে যায়। ট্রাফিক বেশি থাকলে সর্বোচ্চ ৩০ মিনিট সময় লাগতে পারে।
+              </p>
+            </details>
+
+            <details className="group bg-zinc-900 border border-zinc-800 rounded-xl p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-white group-open:text-amber-400">
+                <span>২. গেম আইডি বা পাসওয়ার্ড কি দিতে হবে?</span>
+                <span className="text-amber-500 transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <p className="mt-3 text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                না! আমাদের সার্ভিসে কোনো অ্যাকাউন্ট আইডি বা পাসওয়ার্ড দেওয়া লাগে না। শুধুমাত্র আপনার প্লেয়ার UID দিয়েই নিরাপদে টপ আপ সম্পন্ন হয়।
+              </p>
+            </details>
+
+            <details className="group bg-zinc-900 border border-zinc-800 rounded-xl p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-white group-open:text-amber-400">
+                <span>৩. কোনো সমস্যা হলে কার সাথে কথা বলব?</span>
+                <span className="text-amber-500 transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <p className="mt-3 text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+                ওয়েবসাইটের নিচে ডান পাশে থাকা হোয়াটসঅ্যাপ বা ফেইসবুক পেজ বাটনে ক্লিক করে সরাসরি আমাদের কাস্টমার সাপোর্টের সাথে যেকোনো সময় কথা বলতে পারবেন।
+              </p>
+            </details>
+          </div>
+        </div>
+
+        {/* Search Keyword Cloud for SEO Indexing */}
+        <div className="bg-zinc-950 border border-zinc-900 rounded-2xl p-6 text-center">
+          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-3">
+            জনপ্রিয় সার্চ কিওয়ার্ডসমূহ (Popular Topics)
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 text-[11px] text-zinc-400">
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">FF Top Up BD</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">Free Fire Diamond BD</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">Free Fire UID Top Up</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">bKash Free Fire Diamond</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">Nagad Top Up BD</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">Weekly Membership Free Fire</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">Level Up Pass BD</span>
+            <span className="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">ফ্রি ফায়ার ডায়মন্ড বিকাশ</span>
+          </div>
+        </div>
+
+      </section>
+
     </div>
   );
 }
