@@ -1,0 +1,6 @@
+{
+  "name": "Free Fire Diamond Top-Up",
+  "description": "ফ্রি ফায়ার ডায়মন্ড টপ-আপ করার জন্য একটি নির্ভরযোগ্য ওয়েবসাইট। এখানে বিকাশ ও নগদের মাধ্যমে ডায়মন্ড প্যাকেজ টপ-আপ এবং মেম্বারশিপ নেওয়া যায়।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

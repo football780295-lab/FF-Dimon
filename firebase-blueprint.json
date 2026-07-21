@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing email and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Free Fire Diamond or Membership Package",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "type": { "type": "string", "enum": ["diamond", "membership"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "type"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Top-up order submitted by customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageName": { "type": "string" },
+        "price": { "type": "number" },
+        "playerUid": { "type": "string" },
+        "quantity": { "type": "number" },
+        "customerPhone": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad"] },
+        "transactionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Delivered", "Rejected"] },
+        "createdAt": { "type": "string" },
+        "customerUid": { "type": "string" },
+        "customerEmail": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "packageId",
+        "packageName",
+        "price",
+        "playerUid",
+        "quantity",
+        "customerPhone",
+        "paymentMethod",
+        "transactionId",
+        "status",
+        "createdAt",
+        "customerUid",
+        "customerEmail"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile with role"
+    },
+    "packages/{packageId}": {
+      "schema": "Package",
+      "description": "Diamond or Membership packages"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Top-up orders"
+    }
+  }
+}
