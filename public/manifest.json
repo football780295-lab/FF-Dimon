@@ -1,0 +1,21 @@
+{
+  "short_name": "FF TopUp BD",
+  "name": "FF Top-Up BD - Free Fire Diamond TopUp",
+  "icons": [
+    {
+      "src": "pwa-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "pwa-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#18181b",
+  "theme_color": "#800000",
+  "display": "standalone",
+  "orientation": "portrait"
+}

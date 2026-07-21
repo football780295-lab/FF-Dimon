@@ -10,6 +10,7 @@ import Storefront from './components/Storefront';
 import MyOrders from './components/MyOrders';
 import AdminPanel from './components/AdminPanel';
 import AuthModal from './components/AuthModal';
+import InstallAppBanner from './components/InstallAppBanner';
 import { ShieldAlert, AlertCircle } from 'lucide-react';
 
 export default function App() {
@@ -121,6 +122,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#09090b] text-slate-200 flex flex-col font-sans selection:bg-amber-500 selection:text-black">
       
+      {/* Top Mobile App Installation Banner */}
+      <InstallAppBanner />
+
       {/* Top Header */}
       <Header
         userEmail={userEmail}
@@ -152,6 +156,7 @@ export default function App() {
             {currentTab === 'my-orders' && (
               <MyOrders 
                 onGoToStore={() => setTab('home')} 
+                openAuthModal={() => setIsAuthModalOpen(true)}
               />
             )}
 
